@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قانونجي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--cd:#fff;--ink:#17203d;--pri:#1f2a5c;--pr2:#33449a;--gold:#b8923a;--mut:#6b7088;--bd:#e6e1d4;--fs:17px;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1226;--cd:#181c38;--ink:#eceefc;--pri:#0b0e22;--pr2:#8e9cf0;--gold:#d8b25a;--mut:#9ca0c4;--bd:#2c3158}}
+:root[data-theme=dark]{--bg:#0f1226;--cd:#181c38;--ink:#eceefc;--pri:#0b0e22;--pr2:#8e9cf0;--gold:#d8b25a;--mut:#9ca0c4;--bd:#2c3158}
+*{box-sizing:border-box;margin:0;font-family:Cairo,Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);display:flex;justify-content:center}
+#app{width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;position:relative}
+header{flex:none;background:linear-gradient(135deg,var(--pri),#2d3b86);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+header h1{flex:1;font-size:17px;font-weight:700;line-height:1.5}
+.lg{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.hb{border:0;background:rgba(255,255,255,.12);color:#fff;width:36px;height:36px;border-radius:12px;font-size:19px;cursor:pointer}
+main{flex:1;overflow-y:auto;padding:14px}
+main.flush{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i.on{fill:currentColor}
+nav{flex:none;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;padding:5px 0;border-radius:12px;cursor:pointer}
+nav button.on{color:var(--pr2)}nav button.on .i{stroke:var(--gold)}
+nav button.on::after{content:"";width:18px;height:3px;border-radius:3px;background:var(--gold);margin-top:1px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--pr2)}.stat span{font-size:11.5px;color:var(--mut)}
+.sb{display:flex;align-items:center;gap:8px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:4px 12px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.sb input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:15px;padding:10px 0}
+.seg{display:flex;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:4px;margin-bottom:10px}
+.seg button{flex:1;border:0;border-radius:10px;padding:8px 4px;background:transparent;color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--pr2);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.chips button{flex:none;border:1px solid var(--bd);background:var(--cd);color:var(--ink);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.lw,.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.04);display:flex;align-items:center;gap:10px;cursor:pointer;line-height:1.8}
+.lw .lt{flex:1;font-weight:600;font-size:14.5px}.lw small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.lw .ok{color:#2e9b5b}
+.fv{border:0;background:transparent;color:var(--gold);cursor:pointer;padding:4px}
+.top{background:linear-gradient(135deg,#27346f,#3c4fae);color:#fff;border-radius:16px}
+.top .i{color:var(--gold)}
+.hero2{text-align:center;background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:18px 14px;margin-bottom:14px}
+.hero2 .i{width:46px;height:46px;color:var(--gold);margin-bottom:6px}
+.hero2 h2{font-size:17px;line-height:1.8;margin-bottom:10px}
+.chips2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cp{border:1px solid var(--bd);background:var(--bg);color:var(--ink);border-radius:20px;padding:5px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.cp.b{cursor:pointer}.cp .i{width:16px;height:16px;color:var(--gold)}
+.jump{display:flex;gap:8px;margin-bottom:12px}
+.jump input{flex:1;min-width:0;border:1px solid var(--bd);border-radius:14px;background:var(--cd);color:var(--ink);padding:12px;font-size:15px;outline:0}
+.btn{border:0;border-radius:14px;padding:13px 18px;font-size:15px;font-weight:700;background:var(--pr2);color:#fff;cursor:pointer;display:block}
+.jump .btn{white-space:nowrap}.btn.pr{width:100%;background:linear-gradient(135deg,var(--pri),#33449a);margin:6px 0 12px;padding:15px}
+.art{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.ah{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:6px}
+.ah b{color:var(--pr2);font-size:14px}
+.ib{border:0;background:var(--bg);color:var(--mut);border-radius:10px;width:34px;height:34px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-inline-start:6px}
+.ib .i{width:18px;height:18px}.ib .i.on{color:var(--gold)}
+.at{font-family:Amiri,Cairo,serif;font-size:var(--fs);line-height:2.15;white-space:pre-wrap}
+.pn{display:flex;gap:8px;margin-bottom:12px}
+.pn button{flex:1;border:1px solid var(--bd);background:var(--cd);color:var(--ink);border-radius:12px;padding:10px;font-weight:600;cursor:pointer}
+.tool{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;color:var(--mut)}
+.tool button{border:1px solid var(--bd);background:var(--cd);color:var(--ink);border-radius:10px;padding:4px 12px;cursor:pointer;font-weight:700}
+mark{background:#ffe27a;color:#000;border-radius:3px}
+.em{text-align:center;color:var(--mut);padding:28px 10px;line-height:1.9}
+.nt{font-size:12px;color:var(--mut);text-align:center;line-height:1.8;margin:6px 0 10px}
+details{margin-bottom:12px;font-size:14px}details summary{cursor:pointer;color:var(--pr2);font-weight:700;padding:6px 0}
+textarea{width:100%;height:130px;background:var(--cd);color:var(--ink);border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px 0;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:18px 8px;text-align:center;font-weight:600;font-size:14px;box-shadow:0 1px 6px rgba(0,0,0,.05);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:104px;justify-content:center}
+.tile .i{width:34px;height:34px;color:var(--pr2);stroke-width:2.4}
+.tile.full{grid-column:1/3;min-height:76px}.tile.hot .i{color:var(--gold)}
+.book{display:flex;gap:12px;background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer}
+.cover{width:62px;height:86px;border-radius:8px;background:linear-gradient(160deg,#2b1f18,#4b3425);color:var(--gold);font-size:10.5px;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;flex:none;line-height:1.5}
+.book small{color:var(--mut)}
+.promo{background:linear-gradient(135deg,#101a4a,#27346f);color:#fff;border-radius:18px;padding:16px;margin-bottom:14px;line-height:1.9;font-weight:700}
+.promo em{color:#f5b84a;font-style:normal}.wa{display:inline-block;margin-top:6px;background:#25a244;border-radius:20px;padding:5px 14px;font-size:13px}
+h3{border-inline-start:4px solid var(--gold);padding-inline-start:10px;margin:8px 0 12px;font-size:16px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--bg);color:var(--pr2);display:flex;align-items:center;justify-content:center;flex:none}
+.ms{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.9;font-size:14.5px}
+.m.u{background:var(--pri);color:#fff;align-self:flex-start;border-end-start-radius:4px}
+.m.b{background:var(--cd);border:1px solid var(--bd);align-self:flex-end;border-end-end-radius:4px}
+.m .art{margin:8px 0 0;background:var(--bg);cursor:pointer}.m .at{font-size:14.5px;line-height:2}
+.hero{text-align:center;color:var(--mut);line-height:1.9;font-size:14px;margin-top:14px}
+.hero .lg{width:84px;height:84px;border-radius:50%;background:var(--pri);margin:0 auto 12px}.hero .lg .i{width:42px;height:42px}
+.hero h2{color:var(--ink);font-size:26px}
+.cb{display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--cd);border-top:1px solid var(--bd);flex:none}
+.cb input{flex:1;min-width:0;border:1px solid var(--bd);border-radius:22px;background:var(--bg);color:var(--ink);padding:11px 14px;font-size:15px;outline:0}
+.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--pr2);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.send .i{fill:#fff;stroke:none;transform:scaleX(-1)}
+.row{display:flex;gap:8px;margin-bottom:10px}.row .btn{flex:1;padding:11px 4px;font-size:14px;background:var(--cd);color:var(--ink);border:1px solid var(--bd)}.row .btn.on{background:var(--pr2);color:#fff}
+.big{text-align:center;margin:18px 0 26px}.big .i{width:120px;height:120px;color:var(--gold);stroke-width:2}
+.ul{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--ink);margin:0 4px 16px;padding:4px 0}.ul input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px;padding:10px 0}
+.pill{display:block;width:100%;border:0;border-radius:40px;padding:18px 16px;font-size:16px;font-weight:700;line-height:1.8;margin:14px 0;box-shadow:0 4px 10px rgba(0,0,0,.15);cursor:pointer;font-family:inherit}
+.pill.gr{background:#bbb;color:#111}.pill.gr:not(.dis){background:var(--pr2);color:#fff}.pill.dk{background:#303c7b;color:#fff}
+.bx{background:var(--cd);border:2px solid #5566b5;border-radius:10px;padding:14px;margin-bottom:14px;text-align:center;line-height:2;cursor:pointer;font-weight:600}.bx.rd{border-radius:22px}
+.bx small{display:block;color:var(--mut)}.bx .bt{font-weight:600;font-size:15px;line-height:2.1;white-space:pre-wrap}
+.ob{margin:10px 0 2px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:22px;padding:8px 18px;font-weight:600;cursor:pointer;font-family:inherit}
+.bt2{display:block;width:100%;background:var(--cd);color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:20px 10px;font-size:16px;font-weight:600;margin-bottom:14px;box-shadow:0 2px 4px rgba(0,0,0,.2);cursor:pointer;font-family:inherit}
+.ckrow{display:flex;align-items:center;gap:18px;margin:4px 2px 14px;flex-wrap:wrap}
+.ck{display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}.ck::before{content:"";width:22px;height:22px;border:2px solid var(--pr2);border-radius:4px;display:inline-block;flex:none}
+.ck.on::before{background:var(--pr2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/85% no-repeat}
+#tt{position:absolute;bottom:84px;left:50%;transform:translate(-50%,20px);background:var(--pri);color:#fff;padding:9px 18px;border-radius:20px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:9;white-space:nowrap}
+#tt.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="app"><header id="hd"></header><main id="mn"></main><nav id="nv"></nav><div id="tt"></div></div>
+<script src="laws.js"></script>
+<script src="articles.js"></script>
+<script src="services.js"></script>
+<script>
+const SERVICES=[["المفكرة","pad"],["العرائض والطلبات","doc"],["العقود","doc"],["بوابة القضاء الالكتروني","globe"],["اوامر سلطة الائتلاف المؤقتة","book"],["جريدة الوقائع العراقية","doc"],["البنك المركزي العراقي","coin"],["الكتب السنوية لوزارة المالية","book"],["قرارات مجلس الوزراء","scale"],["قرارات مجلس قيادة الثورة المنحل","hammer"],["قرارات المحكمة الاتحادية العليا","scale"],["قرارات التمييز","hammer"],["المصحح اللغوي","gear"],["مكتبي","pad"],["تشريعات اقليم كوردستان","globe",1],["مجلس الدولة","scale",1],["الاعدادات","gear"],["تواصل مع فريق قانونجي","chat"],["تنويه","info",1]];
+const LAWS={"ar":LAWS_AR,
+"ku":["یاسای ئیدارەی شارەوانییەکان ژمارە 165 ی 1964","یاسای وەزارەتی سەرچاوە ئاوییەکان ژمارە 50 ی 2008"],
+"en":["Companies Law No. 21 of 1997","Iraqi Civil Code No. 40 of 1951","Penal Code No. 111 of 1969","Labour Law No. 37 of 2015"]};
+const NEWS=["مجلس القضاء الاعلى يصدر تعميما بشأن الدعاوى المدنية الالكترونية","صدور تعليمات جديدة لتسجيل المركبات","المحكمة الاتحادية تنشر نظامها الداخلي المعدل","نشر قانون تعويض مرضى العوز المناعي في الوقائع العراقية"];
+const BOOKS=[["دليل المرافعات المدنية في العراق","نور جواد الدليمي","المرافعات المدنية والاثبات",99,2026],["أحكام التصادم البحري (دراسة مقارنة)","ربوت حسين البزوني","القانون البحري",120,2024],["القانون الدولي العام","مؤلف مجهول","القانون الدولي العام",210,2022],["شرح القانون المدني","مؤلف مجهول","القانون المدني",340,2021]];
+const LAWYERS=[["المحامي عمر نمير ناجي","بغداد - الاعظمية"],["المحامي - احمد نجم عبد الزيدي","بغداد - بغداد الجديدة"],["المحامي ابراهيم الجبوري","بغداد - المنصور"],["المحامي مصطفى كاظم الزيدي","بغداد - الكرخ"],["المحامي كرار رحيم الزيدي","بغداد - شارع فلسطين"],["المحامية زينب عبد السلام","بغداد - الكرادة"]];
+const L=LAWS_AR,$=s=>document.querySelector(s);
+const S={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const IC={scale:'<path d="M24 6v32M12 38h24M8 14h32M8 14l-5 12h10zM40 14l-5 12h10z"/>',book:'<rect x="9" y="5" width="30" height="38" rx="3"/><path d="M15 14h18M15 22h18M15 30h10"/>',doc:'<path d="M10 5h20l8 8v30H10zM30 5v8h8M16 22h16M16 30h10"/>',globe:'<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-8 8-8 26 0 34M24 7c8 8 8 26 0 34"/>',gear:'<circle cx="24" cy="24" r="7"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/>',chat:'<path d="M6 10h36v24H20l-9 8v-8H6zM16 20h16M16 26h10"/>',info:'<circle cx="24" cy="24" r="19"/><path d="M24 22v12M24 14v2"/>',pad:'<rect x="12" y="5" width="28" height="38" rx="3"/><path d="M6 12h8M6 20h8M6 28h8M6 36h8M20 14h14"/>',coin:'<circle cx="24" cy="24" r="19"/><path d="M17 30l7-14 7 14M19 26h10"/>',hammer:'<path d="M10 5h20l8 8v30H10zM16 16l8 6M14 30h20M14 36h12"/>',user:'<circle cx="24" cy="16" r="8"/><path d="M8 42c2-10 8-14 16-14s14 4 16 14"/>',grid:'<rect x="7" y="7" width="14" height="14" rx="3"/><rect x="27" y="7" width="14" height="14" rx="3"/><rect x="7" y="27" width="14" height="14" rx="3"/><rect x="27" y="27" width="14" height="14" rx="3"/>',star:'<path d="M24 5l5.6 12 13 1.5-9.7 8.8 2.7 12.9L24 33.5 12.4 40.2l2.7-12.9L5.4 18.5l13-1.5z"/>',bm:'<path d="M12 5h24v38L24 33 12 43z"/>',cp:'<rect x="16" y="14" width="25" height="28" rx="3"/><path d="M8 34V9a3 3 0 013-3h22"/>',send:'<path d="M2 21l21-9L2 3v7l15 2-15 2z" transform="translate(12 12) scale(1.1) translate(-12 -12)"/>'};
+const sv=(p,c="")=>`<svg class="i ${c}" viewBox="0 0 48 48">${IC[p]}</svg>`;
+const TABS=[["laws","القوانين","scale"],["news","الاخبار","doc"],["lib","المكتبة","book"],["ai","المساعد","chat"],["lawyers","المحامون","user"],["services","الخدمات","grid"]];
+const TITLES={laws:"القوانين العراقية",news:"الاخبار القانونية",lib:"المكتبة القانونية",ai:"المساعد القانوني",lawyers:"دليل المحامين",services:"الخدمات"};
+const CATS=[["الكل",""],["مدني واحوال","مدني|احوال|اثبات|مرافعات|ايجار|تسجيل|عقار|عدول|قاصرين|تنفيذ"],["جزائي","عقوبات|جزائي|ارهاب|احداث|مخدرات|اسلحه|نزاهه"],["عمل وخدمة","عمل|خدمه|تقاعد|عجز|موظف"],["تجاري ومالي","شركات|تجاره|كمارك|ضريب|مصارف|استثمار|اوراق"],["عسكري وامني","عسكري|امن الداخلي|دفاع"],["المفضلة","*"]];
+const SV=[["محفوظاتي","star",1],...SERVICES],SW=new Set("ما هو هي في من على الى عن هل كيف ماذا متى لماذا اذا التي الذي هذا هذه كم او ان كل بعد قبل عند".split(" "));
+const st={tab:"laws",v:null,q:"",cat:0,lang:"ar",sh:"",lim:60,bk:"books",key:"",msgs:[],fav:S.g("fav",[]),bm:S.g("bm",[]),rec:S.g("rec",[]),fs:S.g("fs",17),th:S.g("th","auto"),notes:S.g("notes",[]),cases:S.g("cases",[])};
+const USER=S.g("arts",{});window.ARTICLES=Object.assign(window.ARTICLES||{},USER);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nd=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const fixAr=s=>String(s).replace(/ھ|ە|ۀ/g,"ه").replace(/[یې]/g,"ي").replace(/ک/g,"ك");
+const nz=s=>fixAr(nd(s)).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();
+const rxs=k=>[...nz(k)].map(c=>c==="ا"?"[اأإآ]":c==="ي"?"[يى]":c==="ه"?"[هة]":c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("");
+const hl=(s,k)=>{s=esc(s);if(!k)return s;try{return s.replace(new RegExp(rxs(k),"g"),m=>"<mark>"+m+"</mark>")}catch(e){return s}};
+const Z=new WeakMap(),zt=a=>Z.get(a)||(Z.set(a,nz(a.t)),Z.get(a));
+const A=t=>window.ARTICLES[t]||[],toast=t=>{const d=$("#tt");d.textContent=t;d.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>d.classList.remove("on"),1800)};
+function parseArts(t){t=nd(fixAr(t));const re=/(?:^|\n)\s*(?:المادة|مادة)\s*[\(\-–]?\s*(\d+)\s*[\)\-–:\/]*/g;let m,ix=[];while(m=re.exec(t))ix.push([m.index,re.lastIndex,m[1]]);return ix.map((x,i)=>({n:x[2],t:t.slice(x[1],i+1<ix.length?ix[i+1][0]:t.length).trim()})).filter(a=>a.t)}
+function apply(){const r=document.documentElement;st.th==="auto"?r.removeAttribute("data-theme"):r.dataset.theme=st.th;r.style.setProperty("--fs",st.fs+"px")}
+const nTexts=()=>Object.keys(window.ARTICLES).filter(k=>A(k).length).length;
+function artCard(i,a,k){const b=st.bm.includes(i+"|"+a.n);return `<div class="art"><div class="ah"><b>المادة (${a.n})</b><span><button class="ib" data-a="bm" data-x="${i}" data-y="${a.n}">${sv("bm",b?"on":"")}</button><button class="ib" data-a="cp" data-x="${i}" data-y="${a.n}">${sv("cp")}</button></span></div><div class="at">${hl(a.t,k)}</div></div>`}
+function lawsList(){const ar=st.lang==="ar",list=ar?L:LAWS[st.lang],nq=nz(st.q),c=CATS[st.cat],cr=c[1]&&c[1]!=="*"?new RegExp(c[1]):null;let o=ar&&!st.q&&!st.cat?`<div class="lw top" data-a="all"><span>${sv("globe")}</span><div class="lt">البحث الشامل<small style="color:#d6dcff">ابحث عن كلمة او جملة داخل نصوص كل القوانين</small></div></div>`:"";
+ const r=list.map((t,i)=>[t,i]).filter(([t])=>{const z=nz(t);return(!nq||z.includes(nq))&&(!cr||cr.test(z))&&(c[1]!=="*"||st.fav.includes(t))});
+ return o+(r.length?r.map(([t,i])=>`<div class="lw" data-a="${ar?"open":"soon"}" data-x="${i}"><div class="lt">${esc(t)}${ar&&A(t).length?`<small class="ok">النص متوفر · ${A(t).length} مادة</small>`:""}</div>${ar?`<button class="fv" data-a="fav" data-x="${i}">${sv("star",st.fav.includes(t)?"on":"")}</button>`:""}</div>`).join(""):'<div class="em">لا توجد نتائج. جرّب كلمة اخرى.</div>')}
+function lawsV(){const rc=st.rec.map(t=>[t,L.indexOf(t)]).filter(x=>x[1]>=0);return `<div class="stats"><div class="stat"><b>${L.length}</b><span>قانون</span></div><div class="stat"><b>${nTexts()}</b><span>نص مضاف</span></div><div class="stat"><b>${st.fav.length}</b><span>المفضلة</span></div></div><div class="seg">${[["ku","كوردى"],["ar","القوانين العراقية"],["en","English"]].map(x=>`<button data-a="lang" data-x="${x[0]}" class="${st.lang===x[0]?"on":""}">${x[1]}</button>`).join("")}</div><div class="sb">🔍<input id="q" placeholder="البحث في القوانين" value="${esc(st.q)}"></div>${st.lang==="ar"?`<div class="chips">${CATS.map((c,i)=>`<button data-a="cat" data-x="${i}" class="${st.cat===i?"on":""}">${c[0]}</button>`).join("")}</div>`:""}${rc.length&&!st.q&&st.lang==="ar"?`<h3>اخر ما فتحته</h3><div class="chips">${rc.map(x=>`<button data-a="open" data-x="${x[1]}">${esc(x[0].split(" رقم")[0])}</button>`).join("")}</div>`:""}<div id="ls">${lawsList()}</div>`}
+function lawV(){const i=st.v.i,t=L[i],ar=A(t),f=st.fav.includes(t),a=st.sh&&ar.find(x=>x.n===st.sh);return `<div class="hero2">${sv("scale")}<h2>${esc(t)}</h2><div class="chips2"><span class="cp">${ar.length?ar.length+" مادة":"النص غير متوفر بعد"}</span><button class="cp b" data-a="fav" data-x="${i}">${sv("star",f?"on":"")}${f?"في المفضلة":"اضف للمفضلة"}</button></div></div><div class="jump"><input id="num" inputmode="numeric" placeholder="ادخل رقم مادة لعرضها" value="${esc(st.sh)}"><button class="btn" data-a="show">عرض المادة</button></div>${st.sh?(a?artCard(i,a,"")+`<div class="pn"><button data-a="pv">→ السابقة</button><button data-a="nx">التالية ←</button></div>`:`<div class="em">${ar.length?"المادة غير موجودة في هذا التشريع.":"نص هذا التشريع لم يضف بعد."}</div>`):""}<button class="btn pr" data-a="read">قراءة التشريع كاملا او البحث فيه</button><p class="nt">المعلومات للاطلاع العام ولا تغني عن استشارة محامٍ مختص.</p>`}
+function readList(){const i=st.v.i,arr=A(L[i]),k=st.q.trim(),nk=nz(k);if(!arr.length)return '<div class="em">لم تضف نصوص هذا التشريع بعد.</div>';const r=!k?arr:/^\d+$/.test(nk)?arr.filter(a=>a.n===nk):arr.filter(a=>zt(a).includes(nk));return r.slice(0,st.lim).map(a=>artCard(i,a,/^\d+$/.test(nk)?"":k)).join("")+(r.length>st.lim?`<button class="btn pr" data-a="more">عرض المزيد (${r.length-st.lim})</button>`:"")||'<div class="em">لا توجد نتائج.</div>'}
+const readV=()=>`<div class="sb">🔍<input id="q" placeholder="ابحث عن كلمة او رقم مادة" value="${esc(st.q)}"></div><div class="tool"><span>حجم الخط</span><button data-a="fs" data-x="-1">أ-</button><button data-a="fs" data-x="1">أ+</button></div><details ${A(L[st.v.i]).length?"":"open"}><summary>استيراد نص التشريع (ملف txt او لصق)</summary><input type="file" id="f" accept=".txt"><textarea id="ta" placeholder="الصق النص هنا. كل مادة تبدأ بـ: مادة 1 او المادة (1)"></textarea><button class="btn" data-a="save">حفظ التشريع</button></details><div id="ls">${readList()}</div>`;
+function allList(){const k=st.q.trim();if(k.length<2)return '<div class="em">اكتب حرفين على الاقل للبحث في كل التشريعات.</div>';const nk=nz(k),o=[];for(const t in window.ARTICLES){const i=L.indexOf(t);if(i<0)continue;for(const a of A(t))if(zt(a).includes(nk)&&o.length<60){const m=Math.max(0,a.t.search(new RegExp(rxs(k)))-60);o.push(`<div class="art" data-a="go" data-x="${i}" data-y="${a.n}" style="cursor:pointer"><div class="ah"><b>${esc(t.split(" رقم")[0])} - المادة (${a.n})</b></div><div class="at" style="font-size:15px">${hl(a.t.slice(m,m+200),k)}…</div></div>`)}}return o.join("")||(nTexts()?'<div class="em">لا توجد نتائج.</div>':'<div class="em">لم تضف نصوص تشريعات بعد.</div>')}
+const allV=()=>`<div class="sb">🔍<input id="q" placeholder="ابحث عن كلمة او جملة في كل التشريعات" value="${esc(st.q)}"></div><div id="ls">${allList()}</div>`;
+const newsV=()=>NEWS.map(n=>`<div class="card"><span class="av">${sv("doc")}</span><div>${n}</div></div>`).join("");
+function libList(){return st.bk==="res"?'<div class="em">قسم البحوث قريبا</div>':BOOKS.map((b,i)=>[b,i]).filter(o=>nz(o[0][0]+o[0][1]+o[0][2]).includes(nz(st.q))).map(o=>`<div class="book" data-a="book" data-x="${o[1]}"><div class="cover">${o[0][0]}</div><div><b>${o[0][0]}</b><br><small>${o[0][1]}</small><br><small>${o[0][2]} · ${o[0][4]}</small></div></div>`).join("")||'<div class="em">لا توجد نتائج.</div>'}
+const libV=()=>`<div class="sb">🔍<input id="q" placeholder="ابحث بالعنوان او المؤلف او التصنيف" value="${esc(st.q)}"></div><div class="seg"><button data-a="bk" data-x="res" class="${st.bk==="res"?"on":""}">البحوث 4587</button><button data-a="bk" data-x="books" class="${st.bk==="books"?"on":""}">الكتب ${BOOKS.length}</button></div><div class="promo">هل ترغب في نشر كتابك في مكتبة <em>قانونجي</em>؟<br><span class="wa">اضغط هنا للارسال الينا عبر واتساب</span></div><h3>كل الكتب</h3><div id="ls">${libList()}</div>`;
+const bookV=()=>{const b=BOOKS[st.v.i];return `<div class="cover" style="width:140px;height:196px;margin:6px auto 16px;font-size:18px;font-weight:700">${b[0]}</div><h3 style="font-size:19px">${b[0]}</h3><p style="color:var(--pr2);margin-bottom:10px">${b[1]}</p><div class="stats"><div class="stat"><b>${b[3]}</b><span>صفحة</span></div><div class="stat"><b>${b[4]}</b><span>سنة النشر</span></div><div class="stat"><b style="font-size:13px">${b[2]}</b><span>التصنيف</span></div></div><button class="btn pr" data-a="soon">تنزيل الكتاب</button>`};
+const lwList=()=>LAWYERS.filter(x=>nz(x[0]+x[1]).includes(nz(st.q))).map(x=>`<div class="card"><span class="av">${sv("user")}</span><div><b>${x[0]}</b><br><small style="color:var(--mut)">${x[1]}</small></div></div>`).join("")||'<div class="em">لا توجد نتائج.</div>';
+const lwV=()=>`<div class="sb">🔍<input id="q" placeholder="ابحث عن محامٍ او منطقة" value="${esc(st.q)}"></div><div id="ls">${lwList()}</div>`;
+const svV=()=>`<div class="grid">${SV.map(s=>`<div class="tile ${s[2]?"full":""} ${s[1]==="star"?"hot":""}" data-a="svc" data-x="${esc(s[0])}">${sv(s[1])}${s[0]}</div>`).join("")}</div>`;
+function savedV(){const f=st.fav.map(t=>[t,L.indexOf(t)]).filter(x=>x[1]>=0),b=st.bm.map(s=>s.split("|")).map(([i,n])=>[+i,A(L[i]).find(a=>a.n===n)]).filter(x=>x[1]);return `<h3>القوانين المفضلة</h3>${f.map(x=>`<div class="lw" data-a="open" data-x="${x[1]}"><div class="lt">${esc(x[0])}</div></div>`).join("")||'<div class="em">اضغط ★ بجانب اي قانون لحفظه هنا.</div>'}<h3>المواد المحفوظة</h3>${b.map(x=>`<div class="nt" style="text-align:start;margin:0 0 4px">${esc(L[x[0]])}</div>`+artCard(x[0],x[1],"")).join("")||'<div class="em">اضغط علامة الحفظ في اي مادة لتجدها هنا.</div>'}`}
+const notesV=()=>`<textarea id="nt" placeholder="اكتب ملاحظة او تذكيرا لقضية..."></textarea><button class="btn pr" data-a="nadd">حفظ الملاحظة</button>${st.notes.map((n,i)=>`<div class="art"><div class="ah"><b>${n.d}</b><button class="ib" data-a="ndel" data-x="${i}">✕</button></div><div class="at" style="font-size:15px">${esc(n.t)}</div></div>`).join("")||'<div class="em">لا توجد ملاحظات.</div>'}`;
+const setV=()=>`<h3>المظهر</h3><div class="row">${[["auto","تلقائي"],["light","فاتح"],["dark","داكن"]].map(x=>`<button class="btn ${st.th===x[0]?"on":""}" data-a="th" data-x="${x[0]}">${x[1]}</button>`).join("")}</div><h3>حجم خط النصوص</h3><div class="row"><button class="btn" data-a="fs" data-x="-1">أ-</button><button class="btn" data-a="fs" data-x="1">أ+</button></div><h3>النصوص المستوردة</h3><p class="nt" style="text-align:start">${nTexts()} قانون له نص. يمكنك تصدير النصوص كملف articles.js ورفعه على GitHub، او استيراد ملف مصدّر سابقا.</p><div class="row"><button class="btn" data-a="exp">تصدير articles.js</button></div><input type="file" id="imp" accept=".js,.json,.txt"><p class="nt">قانونجي · المعلومات للاطلاع العام ولا تغني عن استشارة محامٍ مختص.</p>`;
+const chat=()=>{const m=st.msgs;return `<div class="ms" id="ms">${m.length?m.map(x=>`<div class="m ${x.r}">${esc(x.t)}${(x.refs||[]).map(r=>`<div class="art" data-a="go" data-x="${r[0]}" data-y="${r[1]}"><div class="ah"><b>${esc(L[r[0]].split(" رقم")[0])} - المادة (${r[1]})</b></div><div class="at">${esc(r[2])}…</div></div>`).join("")}</div>`).join(""):`<div class="hero"><div class="lg">${sv("scale")}</div><h2>قانونجي</h2>اسألني وسأبحث لك في نصوص التشريعات المضافة وأعرض المواد ذات الصلة.<div class="chips" style="justify-content:center;margin-top:14px">${["عقوبة السرقة","حقوق العامل عند الفصل","شروط عقد الايجار"].map(s=>`<button data-a="sug" data-x="${s}">${s}</button>`).join("")}</div><small>كل ما يرد هنا معلومات قانونية عامة ولا يمثل استشارة قانونية.</small></div>`}</div><div class="cb"><button class="ib" data-a="nw" title="محادثة جديدة">↻</button><input id="in" placeholder="اكتب سؤالك القانوني..."><button class="send" data-a="snd">${sv("send")}</button></div>`};
+function ask(q){const ts=[...new Set(nz(q).split(/[^\u0621-\u064Aa-z0-9]+/).map(w=>w.replace(/^ال/,"")).filter(w=>w.length>2&&!SW.has(w)))];if(!nTexts())return{t:"لم تضف نصوص التشريعات بعد فلا استطيع البحث داخلها. استورد النصوص من الخدمات › الاعدادات او من داخل كل قانون."};if(!ts.length)return{t:"اكتب سؤالك بكلمات اوضح."};const need=Math.max(1,Math.ceil(ts.length*.6)),r=[];for(const t in window.ARTICLES){const i=L.indexOf(t);if(i>=0)for(const a of A(t)){const z=zt(a),s=ts.filter(w=>z.includes(w)).length;if(s>=need)r.push([s,i,a])}}r.sort((x,y)=>y[0]-x[0]||x[2].t.length-y[2].t.length);return r.length?{t:`وجدت ${Math.min(r.length,4)} مادة ذات صلة (معلومات عامة وليست استشارة):`,refs:r.slice(0,4).map(x=>[x[1],x[2].n,x[2].t.slice(0,220)])}:{t:"لم اجد مواد مطابقة. جرّب كلمات مفتاحية اخرى."}}
+const PORTALS={"بوابة القضاء الالكتروني":["https://sjc.iq/","موقع مجلس القضاء الاعلى"],"اوامر سلطة الائتلاف المؤقتة":["https://iraqld.e-sjc-services.iq/main_ld.aspx","قاعدة التشريعات العراقية"],"جريدة الوقائع العراقية":["https://moj.gov.iq/iraqmag/","موقع جريدة الوقائع العراقية"],"قرارات مجلس قيادة الثورة المنحل":["https://iraqld.e-sjc-services.iq/main_ld.aspx","قاعدة التشريعات العراقية"],"قرارات التمييز":["https://sjc.iq/","موقع مجلس القضاء الاعلى"],"البنك المركزي العراقي":["https://cbi.iq/","موقع البنك المركزي العراقي"],"قرارات مجلس الوزراء":["https://cabinet.iq/","الامانة العامة لمجلس الوزراء"],"قرارات المحكمة الاتحادية العليا":["https://iraqfsc.iq/","موقع المحكمة الاتحادية العليا"],"الكتب السنوية لوزارة المالية":["https://mof.gov.iq/","موقع وزارة المالية"],"تشريعات اقليم كوردستان":["https://service.gov.krd/","حكومة اقليم كوردستان"]};
+const TPL={pet1:{k:"pet",t:"عريضة دعوى مطالبة بمبلغ مالي",f:[["court","المحكمة (مثال: بداءة بغداد)"],["pl","اسم المدعي"],["pa","عنوان المدعي"],["df","اسم المدعى عليه"],["da","عنوان المدعى عليه"],["amt","المبلغ المطالب به"],["why","سبب الدين (ثمن بضاعة، قرض...)"]],b:"الى / محكمة {court} الموقرة\n\nعريضة دعوى\n\nالمدعي: {pl} / ساكن {pa}\nالمدعى عليه: {df} / ساكن {da}\nقيمة الدعوى: {amt}\n\nالوقائع:\nان للمدعي بذمة المدعى عليه مبلغا قدره ({amt}) بسبب {why}، وقد طالبه به مرارا فامتنع عن الوفاء دون عذر مشروع.\n\nالطلبات:\nلذا ارجو دعوة المدعى عليه للمرافعة والحكم بالزامه بدفع المبلغ المذكور مع الفائدة القانونية من تاريخ المطالبة القضائية وفقا للمادة (171) من القانون المدني، وتحميله الرسوم والمصاريف واتعاب المحاماة.\n\nمع التقدير\nالمدعي: {pl}\nالتاريخ: {date}"},
+pet2:{k:"pet",t:"طلب تاجيل جلسة",f:[["court","المحكمة"],["no","رقم الدعوى"],["nm","اسم مقدم الطلب"],["dt","موعد الجلسة"],["why","سبب طلب التاجيل"]],b:"الى / محكمة {court} الموقرة\n\nطلب تاجيل\n\nالدعوى المرقمة {no}\nالمحدد لها يوم {dt}\n\nاتقدم بطلبي هذا لتاجيل المرافعة لمدة مناسبة بسبب: {why}.\n\nلذا ارجو التفضل بالموافقة على طلبي مع التقدير.\n\nمقدم الطلب\n{nm}\nالتاريخ: {date}"},
+con1:{k:"con",t:"عقد ايجار عقار",f:[["l","اسم المؤجر"],["t","اسم المستأجر"],["ad","عنوان العقار المؤجر"],["rent","بدل الايجار الشهري"],["dur","مدة الايجار"],["st","تاريخ بدء الايجار"]],b:"عقد ايجار\n\nنظم هذا العقد بين:\nالطرف الاول (المؤجر): {l}\nالطرف الثاني (المستأجر): {t}\n\nالمادة 1: اجر الطرف الاول الى الطرف الثاني العقار الكائن في {ad}.\nالمادة 2: مدة الايجار {dur} تبدأ من {st}.\nالمادة 3: بدل الايجار {rent} شهريا يدفع مقدما.\nالمادة 4: يلتزم المستأجر بالمحافظة على المأجور واستعماله فيما اجر له، ولا يجوز له التاجير من الباطن الا بموافقة كتابية من المؤجر.\nالمادة 5: يلتزم المؤجر بتسليم المأجور بحالة صالحة للانتفاع.\nالمادة 6: عند انتهاء المدة يلتزم المستأجر باخلاء المأجور وتسليمه للمؤجر.\nالمادة 7: ما لم يرد فيه نص في هذا العقد تطبق عليه احكام القانون.\n\nالطرف الاول: {l}\nالطرف الثاني: {t}\nالتاريخ: {date}"},
+con2:{k:"con",t:"عقد بيع منقول",f:[["s","اسم البائع"],["b","اسم المشتري"],["it","وصف المبيع"],["pr","الثمن"],["dl","موعد التسليم"]],b:"عقد بيع\n\nبين البائع: {s}\nوالمشتري: {b}\n\nالمادة 1: باع الطرف الاول الى الطرف الثاني: {it}.\nالمادة 2: الثمن المتفق عليه {pr}.\nالمادة 3: يتم تسليم المبيع بتاريخ {dl}.\nالمادة 4: يضمن البائع ان المبيع خال من اي حق للغير، ويضمن العيوب الخفية وفق القانون.\nالمادة 5: يخضع هذا العقد لاحكام القانون المدني العراقي.\n\nالبائع: {s}\nالمشتري: {b}\nالتاريخ: {date}"},
+con3:{k:"con",t:"عقد عمل",f:[["em","اسم صاحب العمل"],["wk","اسم العامل"],["jb","طبيعة العمل"],["sl","الاجر الشهري"],["hr","ساعات العمل"],["st","تاريخ المباشرة"]],b:"عقد عمل\n\nصاحب العمل: {em}\nالعامل: {wk}\n\nالمادة 1: يعمل الطرف الثاني لدى الطرف الاول بصفة: {jb}.\nالمادة 2: تبدأ مباشرة العمل بتاريخ {st}.\nالمادة 3: الاجر الشهري {sl}.\nالمادة 4: ساعات العمل: {hr}.\nالمادة 5: تسري على هذا العقد احكام قانون العمل النافذ فيما لم يرد به نص.\n\nصاحب العمل: {em}\nالعامل: {wk}\nالتاريخ: {date}"}};
+const formsV=()=>`<p class="nt">نماذج استرشادية، يُراجعها محامٍ مختص قبل التقديم او التوقيع.</p>`+Object.entries(TPL).filter(([,x])=>x.k===st.v.k).map(([id,x])=>`<div class="lw" data-a="tpl" data-x="${id}"><span>${sv("doc")}</span><div class="lt">${x.t}</div></div>`).join("");
+const tplV=()=>{const x=TPL[st.v.id];return `<div class="hero2"><h2>${x.t}</h2></div>${x.f.map(f=>`<div class="sb"><input data-f="${f[0]}" placeholder="${f[1]}"></div>`).join("")}<button class="btn pr" data-a="gen">توليد النص</button><textarea id="out" style="height:300px"></textarea><div class="row"><button class="btn" data-a="cpo">نسخ النص</button></div><p class="nt">نموذج استرشادي ولا يغني عن استشارة محامٍ.</p>`};
+const portalV=()=>{const n=st.v.n,p=PORTALS[n];return `<div class="hero2">${sv("globe")}<h2>${n}</h2><p class="nt">${p[1]}</p><a class="btn pr" href="${p[0]}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">فتح الموقع الرسمي</a><p class="nt" dir="ltr">${p[0]}</p></div>`};
+const langV=()=>`<textarea id="lt" style="height:200px" placeholder="الصق النص هنا (مفيد لتنظيف النصوص المنسوخة من PDF)"></textarea><div class="row"><button class="btn" data-a="lt" data-x="tash">ازالة التشكيل</button><button class="btn" data-a="lt" data-x="fix">توحيد الحروف</button></div><div class="row"><button class="btn" data-a="lt" data-x="num">ارقام عربية</button><button class="btn" data-a="lt" data-x="cnt">عدّ الكلمات</button><button class="btn" data-a="lt" data-x="cpy">نسخ</button></div><p class="nt" id="lr"></p>`;
+const dl=d=>{const n=Math.ceil((new Date(d)-new Date().setHours(0,0,0,0))/864e5);return isNaN(n)?"":n<0?"انتهت":n===0?"اليوم":n===1?"غدا":"بعد "+n+" يوم"};
+const offV=()=>`<div class="jump"><input id="cn" placeholder="عنوان الدعوى او رقمها"><input id="cd" type="date" style="max-width:150px"></div><div class="jump"><input id="cc" placeholder="المحكمة / ملاحظة"><button class="btn" data-a="cadd">اضافة</button></div>${[...st.cases].sort((a,b)=>(a.d||"9").localeCompare(b.d||"9")).map(c=>`<div class="art"><div class="ah"><b>${esc(c.n)}</b><button class="ib" data-a="cdel" data-x="${c.id}">✕</button></div><div style="font-size:14px;line-height:1.9">${esc(c.c||"")}<br><span class="cp">${c.d||"بلا موعد"} · ${dl(c.d)}</span></div></div>`).join("")||'<div class="em">اضف قضاياك ومواعيد جلساتك لتتابعها هنا.</div>'}`;
+const discV=()=>`<div class="art"><div class="at" style="font-size:16px">قانونجي تطبيق للمعلومات القانونية العامة. النصوص والنماذج الواردة فيه للاطلاع والاسترشاد، ولا تمثل استشارة قانونية ولا تغني عن مراجعة محامٍ مختص. يجب التحقق من النص المعدل النافذ من الجريدة الرسمية او قاعدة التشريعات العراقية قبل الاعتماد عليه.</div></div>`;
+function render(){const v=st.v;let ti,h,fl=0;if(v){[ti,h]=({law:()=>[L[v.i],lawV()],read:()=>[L[v.i],readV()],all:()=>["البحث الشامل",allV()],book:()=>["تفاصيل الكتاب",bookV()],saved:()=>["محفوظاتي",savedV()],notes:()=>["المفكرة",notesV()],set:()=>["الاعدادات",setV()],forms:()=>[v.k==="pet"?"العرائض والطلبات":"العقود",formsV()],tpl:()=>[TPL[v.id].t,tplV()],portal:()=>[v.n,portalV()],lang:()=>["المساعد اللغوي",langV()],off:()=>["مكتبي",offV()],disc:()=>["تنويه",discV()],...(window.XV||{})})[v.t]()}else{ti=TITLES[st.tab];h=({laws:lawsV,news:newsV,lib:libV,ai:()=>chat(),lawyers:lwV,services:svV})[st.tab]();fl=st.tab==="ai"}
+ $("#hd").innerHTML=(v?`<button class="hb" data-a="back">→</button>`:`<span class="lg">${sv("scale")}</span>`)+`<h1>${esc(ti)}</h1><button class="hb" data-a="th">◐</button>`;const mn=$("#mn"),k=[st.tab,v&&v.t,v&&v.i].join();mn.className=fl?"flush":"";mn.innerHTML=h;if(k!==st.key){mn.scrollTop=0;st.key=k}
+ $("#nv").innerHTML=TABS.map(t=>`<button data-a="tab" data-x="${t[0]}" class="${t[0]===st.tab&&!v?"on":""}">${sv(t[2])}<span>${t[1]}</span></button>`).join("");const ms=$("#ms");if(ms)ms.scrollTop=1e5}
+const redraw=()=>{const l=$("#ls"),v=st.v;if(!l)return;l.innerHTML=v?(v.t==="read"?readList():v.t==="forms"?formsList():v.t==="dl"?dlList():allList()):({laws:lawsList,lib:libList,lawyers:lwList})[st.tab]()};
+const go=(t,i)=>{st.v=t;st.q="";st.lim=60;if(i!=null)st.v.i=+i;render()};
+const cpy=t=>{try{navigator.clipboard.writeText(t).then(()=>toast("تم النسخ"),()=>toast("تعذر النسخ"))}catch(e){toast("تعذر النسخ")}};
+const find=(i,n)=>A(L[i]).find(a=>a.n===n);
+function say(){const v=$("#in").value.trim();if(!v)return;st.msgs.push({r:"u",t:v});st.msgs.push(Object.assign({r:"b"},ask(v)));render()}
+const ACT={tab:x=>{st.tab=x;st.v=null;st.q="";st.cat=0;render()},open:x=>{const t=L[x];st.rec=[t,...st.rec.filter(r=>r!==t)].slice(0,5);S.s("rec",st.rec);st.sh="";go({t:"law"},x)},soon:()=>toast("قريبا"),
+ back:()=>{st.v=st.v.p||(st.v.t==="read"?{t:"law",i:st.v.i}:st.v.t==="tpl"?{t:"forms",k:TPL[st.v.id].k}:null);st.q="";render()},fav:x=>{const t=L[x],f=st.fav.includes(t);st.fav=f?st.fav.filter(r=>r!==t):[...st.fav,t];S.s("fav",st.fav);render()},
+ lang:x=>{st.lang=x;st.q="";st.cat=0;render()},cat:x=>{st.cat=+x;render()},all:()=>go({t:"all"}),read:()=>go({t:"read",i:st.v.i},st.v.i),more:()=>{st.lim+=60;redraw()},
+ show:()=>{st.sh=nd($("#num").value.trim());render()},nx:()=>mv(1),pv:()=>mv(-1),fs:x=>{st.fs=Math.max(14,Math.min(26,st.fs+ +x));S.s("fs",st.fs);apply()},
+ th:x=>{st.th=x||({auto:"light",light:"dark",dark:"auto"})[st.th];S.s("th",st.th);apply();render()},
+ bm:(x,y)=>{const k=x+"|"+y,f=st.bm.includes(k);st.bm=f?st.bm.filter(r=>r!==k):[...st.bm,k];S.s("bm",st.bm);toast(f?"ازيلت من المحفوظات":"تم حفظ المادة");render()},
+ cp:(x,y)=>{const a=find(x,y),t=`${L[x]} - المادة (${y})\n${a.t}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else try{navigator.clipboard.writeText(t).then(()=>toast("تم النسخ"),()=>toast("تعذر النسخ"))}catch(e){toast("تعذر النسخ")}},
+ go:(x,y)=>{st.sh=y;go({t:"law"},x)},save:()=>{const a=parseArts($("#ta").value);if(!a.length)return toast("لم اجد مواد بصيغة: مادة 1");const t=L[st.v.i];window.ARTICLES[t]=a;USER[t]=a;S.s("arts",USER);toast("تم حفظ "+a.length+" مادة");render()},
+ book:x=>go({t:"book"},x),bk:x=>{st.bk=x;render()},svc:x=>{const M={"محفوظاتي":{t:"saved"},"المفكرة":{t:"notes"},"الاعدادات":{t:"set"},"العرائض والطلبات":{t:"forms",k:"pet"},"العقود":{t:"forms",k:"con"},"المصحح اللغوي":{t:"lang"},"اوامر سلطة الائتلاف المؤقتة":{t:"cpa"},"الكتب السنوية لوزارة المالية":{t:"dl",key:"fin"},"البنك المركزي العراقي":{t:"cbi"},"قرارات المحكمة الاتحادية العليا":{t:"fsc"},"قرارات التمييز":{t:"cas"},"مكتبي":{t:"off"},"تنويه":{t:"disc"}};if(M[x])return go(M[x]);if(PORTALS[x])return go({t:"portal",n:x});toast(x+" — قريبا")},
+ tpl:x=>go({t:"tpl",id:x}),gen:()=>{const x=TPL[st.v.id],o={date:new Date().toLocaleDateString("ar-IQ")};document.querySelectorAll("[data-f]").forEach(i=>o[i.dataset.f]=i.value.trim()||"........");$("#out").value=x.b.replace(/\{(\w+)\}/g,(m,k)=>o[k]??m)},cpo:()=>cpy($("#out").value),
+ lt:x=>{const e=$("#lt"),v=e.value;if(x==="tash")e.value=v.replace(/[\u064B-\u0652\u0640]/g,"");if(x==="fix")e.value=fixAr(v);if(x==="num")e.value=nd(v);if(x==="cnt")$("#lr").textContent=(v.trim()?v.trim().split(/\s+/).length:0)+" كلمة · "+v.length+" حرف";if(x==="cpy")cpy(v)},
+ cadd:()=>{const n=$("#cn").value.trim();if(!n)return toast("اكتب عنوان الدعوى");st.cases.push({id:Date.now(),n,d:$("#cd").value,c:$("#cc").value.trim()});S.s("cases",st.cases);render()},cdel:x=>{st.cases=st.cases.filter(c=>c.id!=x);S.s("cases",st.cases);render()},
+ nadd:()=>{const t=$("#nt").value.trim();if(!t)return;st.notes.unshift({t,d:new Date().toLocaleDateString("ar-IQ")});S.s("notes",st.notes);render()},ndel:x=>{st.notes.splice(+x,1);S.s("notes",st.notes);render()},
+ exp:()=>{const b=new Blob(["window.ARTICLES="+JSON.stringify(window.ARTICLES)+";"],{type:"text/javascript"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="articles.js";a.click();toast("تم التصدير")},
+ sug:x=>{$("#in")&&($("#in").value=x);say()},snd:say,nw:()=>{st.msgs=[];render()}};
+function mv(d){const ar=A(L[st.v.i]),j=ar.findIndex(a=>a.n===st.sh)+d;if(ar[j])st.sh=ar[j].n;render()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)ACT[b.dataset.a]?.(b.dataset.x,b.dataset.y)});
+document.addEventListener("input",e=>{if(e.target.id==="q"){st.q=e.target.value;st.lim=60;redraw()}});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.target.id==="in")say();if(e.target.id==="num")ACT.show()});
+document.addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{if(e.target.id==="f")$("#ta").value=r.result;else if(e.target.id==="imp"){try{const o=JSON.parse(r.result.slice(r.result.indexOf("{"),r.result.lastIndexOf("}")+1));Object.assign(window.ARTICLES,o);Object.assign(USER,o);S.s("arts",USER);toast("تم استيراد "+Object.keys(o).length+" قانون");render()}catch(x){toast("ملف غير صالح")}}};r.readAsText(f,"utf-8")});
+apply();render();
+</script>
+<script src="ext.js"></script>
+</body>
+</html>
